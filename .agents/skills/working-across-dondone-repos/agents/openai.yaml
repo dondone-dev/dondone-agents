@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work Across Dondone Repositories"
+  short_description: "Coordinate safe changes across Dondone repositories"
+  default_prompt: "Use $working-across-dondone-repos to plan and verify a coordinated change across Dondone services."

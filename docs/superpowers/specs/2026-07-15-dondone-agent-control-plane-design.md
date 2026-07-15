@@ -20,12 +20,12 @@ It does not deploy services, mutate Supabase, invoke Cloudflare production opera
 
 Central information is limited to stable repository identity and ownership. Each target repository remains authoritative for its implementation, local instructions, commands, deployment configuration, and tests.
 
-- `dondone-brand` owns logos, favicons, palette values, and other brand assets.
+- `dondone-brand` is the designated owner for logos, favicons, palette values, and other brand assets; only tracked assets may be consumed.
 - Service repositories own their runtime and deployment configuration.
 - A target repository's nearest `AGENTS.md` overrides organization-level guidance for files within that repository.
 - The registry records the default sibling checkout location, but workflows verify the actual Git remote before relying on it.
 
-The local repository formerly checked out as `dondone-local-time` is renamed to `local-time`, matching `dondone-dev/local-time`. No alias or fallback is retained.
+The `local-time` checkout uses the canonical `dondone-dev/local-time` repository name and sibling path, following the same rules as every other registry entry.
 
 ## Components
 
@@ -62,7 +62,7 @@ It must not infer permission to deploy or perform production data changes.
 
 ### Workspace validator
 
-`scripts/check-workspace.rb` parses the registry using Ruby's standard YAML library. It verifies that every registered sibling path exists, is a Git worktree, and has the registered `origin` GitHub slug. It is read-only and exits non-zero with actionable diagnostics when the workspace differs from the registry.
+`scripts/check-workspace.rb` parses the registry using Ruby's standard YAML library. It validates exact keys, field types, formats, and unique identities, then verifies that every registered sibling path exists, is a Git worktree, and has the registered `origin` GitHub slug. It is read-only and exits non-zero with actionable diagnostics when the workspace differs from the registry.
 
 ## Error handling
 
@@ -77,5 +77,4 @@ It must not infer permission to deploy or perform production data changes.
 - Automated tests exercise a complete workspace, a missing checkout, and a mismatched remote in temporary directories.
 - The validator is run against the real sibling workspace.
 - The Skill passes structural validation and a forward scenario verifies that an agent discovers repositories, reads target-local instructions, protects dirty worktrees, validates each repository, and avoids unauthorized production operations.
-- A final scan confirms the old `dondone-local-time` path is absent.
-
+- A final scan confirms that `local-time` uses its canonical name consistently.

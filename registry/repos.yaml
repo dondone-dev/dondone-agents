@@ -1,0 +1,78 @@
+version: 1
+repositories:
+  - name: dondone-agents
+    github: dondone-dev/dondone-agents
+    path: .
+    kind: agent-control-plane
+    responsibility: Organization-level AI instructions, repository discovery, and reusable cross-repository workflows.
+    authoritative_files:
+      - AGENTS.md
+      - registry/repos.yaml
+      - .agents/skills/
+
+  - name: dondone-api
+    github: dondone-dev/dondone-api
+    path: ../dondone-api
+    kind: cloudflare-worker
+    responsibility: Dondone API resource service and runtime authorization checks.
+    authoritative_files:
+      - README.md
+      - package.json
+      - wrangler.toml
+
+  - name: dondone-auth
+    github: dondone-dev/dondone-auth
+    path: ../dondone-auth
+    kind: auth-service
+    responsibility: Unified authentication, OAuth authorization, token issuance, and capability registry.
+    authoritative_files:
+      - README.md
+      - package.json
+      - wrangler.toml
+      - supabase/migrations/
+
+  - name: dondone-brand
+    github: dondone-dev/dondone-brand
+    path: ../dondone-brand
+    kind: brand-assets
+    responsibility: Designated repository for canonical Dondone logos, favicons, palette, and other brand assets; consumers must use tracked files only.
+    authoritative_files: []
+
+  - name: dondone-console
+    github: dondone-dev/dondone-console
+    path: ../dondone-console
+    kind: admin-console
+    responsibility: Administrative UI and APIs for users, services, permission groups, and grants.
+    authoritative_files:
+      - README.md
+      - package.json
+      - wrangler.toml
+
+  - name: local-time
+    github: dondone-dev/local-time
+    path: ../local-time
+    kind: oauth-demo-app
+    responsibility: Browser-only demonstration app for the Dondone Auth OAuth PKCE flow.
+    authoritative_files:
+      - README.md
+      - package.json
+
+  - name: dondone-name-risk-data
+    github: dondone-dev/dondone-name-risk-data
+    path: ../dondone-name-risk-data
+    kind: private-data-source
+    responsibility: Private source and build pipeline for hashed name-risk data consumed by Dondone Tools.
+    authoritative_files:
+      - AGENTS.md
+      - README.md
+      - data/
+
+  - name: dondone-tools
+    github: dondone-dev/dondone-tools
+    path: ../dondone-tools
+    kind: web-application
+    responsibility: Browser-side tools whose user inputs and computations remain local.
+    authoritative_files:
+      - AGENTS.md
+      - README.md
+      - package.json
