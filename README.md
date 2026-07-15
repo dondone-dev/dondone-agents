@@ -1,10 +1,12 @@
 # dondone-agents
 
-`dondone-dev` 的组织级 AI 工程控制面。它为跨仓库工作提供稳定的仓库导航、统一安全边界和可复用工作流，同时让每个服务仓库继续拥有自己的代码、契约、命令和部署配置。
+[中文文档](./README.zh.md)
+
+The organization-level AI engineering control plane for `dondone-dev`. It provides stable repository discovery, shared safety boundaries, and reusable workflows for cross-repository work while keeping code, contracts, commands, and deployment configuration in their owning repositories.
 
 ## Workspace layout
 
-默认将仓库检出到同一父目录：
+Check out the repositories under the same parent directory by default:
 
 ```text
 CodeHub/
@@ -18,33 +20,33 @@ CodeHub/
 └── local-time/
 ```
 
-在开始跨仓库工作前验证路径和 GitHub remote：
+Validate local paths and GitHub remotes before coordinated work:
 
 ```bash
 ruby scripts/check-workspace.rb
 ```
 
-校验器只读取本地目录和 Git remote，不会 fetch、checkout、修改文件或访问生产环境。
+The validator only reads local directories and Git remotes. It does not fetch, check out branches, modify files, or access production systems.
 
 ## Contents
 
-- [`AGENTS.md`](./AGENTS.md)：组织级持久规则和安全边界。
-- [`registry/repos.yaml`](./registry/repos.yaml)：机器可读的仓库身份与默认路径。
-- [`.agents/skills/working-across-dondone-repos/`](./.agents/skills/working-across-dondone-repos/)：跨仓库分析、实现和验收工作流。
-- [`scripts/check-workspace.rb`](./scripts/check-workspace.rb)：只读 workspace 校验器。
-- [`tests/check-workspace.rb`](./tests/check-workspace.rb)：校验器的隔离测试。
+- [`AGENTS.md`](./AGENTS.md): durable organization-level instructions and safety boundaries.
+- [`registry/repos.yaml`](./registry/repos.yaml): machine-readable repository identities and default paths.
+- [`.agents/skills/working-across-dondone-repos/`](./.agents/skills/working-across-dondone-repos/): workflow for cross-repository analysis, implementation, and verification.
+- [`scripts/check-workspace.rb`](./scripts/check-workspace.rb): read-only workspace validator.
+- [`tests/check-workspace.rb`](./tests/check-workspace.rb): isolated validator tests.
 
 ## Sources of truth
 
-本仓库只维护跨仓库导航和工作方式，不复制容易漂移的实现信息：
+This repository owns cross-repository navigation and workflows. It does not copy implementation information that can drift:
 
-- 服务代码、测试和部署配置以对应服务仓库为准。
-- Logo、favicon 和色板的职责归属 [`dondone-brand`](https://github.com/dondone-dev/dondone-brand)；只消费该仓库已经跟踪的文件，不引用本地未提交资产。
-- 每个目标仓库自己的 `AGENTS.md` 对该仓库内的修改具有优先级。
-- `registry/repos.yaml` 不记录 package scripts、环境变量值、权限目录或推测的服务依赖。
+- Service code, tests, and deployment configuration remain authoritative in the owning service repository.
+- [`dondone-brand`](https://github.com/dondone-dev/dondone-brand) is the designated owner for logos, favicons, and palettes. Consume only files tracked in that repository.
+- A target repository's own `AGENTS.md` takes precedence for changes within that repository.
+- `registry/repos.yaml` does not duplicate package scripts, environment values, permission catalogs, or inferred service dependencies.
 
 ## First-release boundary
 
-首版不包含 Supabase 数据变更或 Cloudflare 部署 Skill。本机 CLI 已登录不等于生产操作授权；只有用户在当前任务中明确要求时，Agent 才能执行外部状态变更并完成结果验证。
+The first release does not include Skills for Supabase data mutations or Cloudflare deployments. Locally authenticated CLIs do not imply authorization for production operations. An Agent may change external state only when the user explicitly requests it in the current task, followed by verification of the resulting state.
 
-后续可在真实需求和失败案例明确后，逐个增加经过验证的 Skills，例如创建 Dondone 应用、能力清单联动和生产发布编排。
+Additional Skills—such as Dondone application scaffolding, capability-manifest coordination, and production release orchestration—can be added individually after their real requirements and failure cases are understood.
