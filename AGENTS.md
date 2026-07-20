@@ -16,6 +16,7 @@ This repository is the organization-level entry point for work spanning reposito
 
 - Each service repository owns its code, tests, runtime configuration, deployment configuration, and service contracts.
 - `dondone-brand` is the designated owner for logos, favicons, palette values, and other brand assets. Consume only files tracked in that repository; do not duplicate local untracked values here.
+- Cloudflare platform best practices are owned by the upstream `cloudflare/skills` Claude Code plugin marketplace (https://github.com/cloudflare/skills). Install it via `/plugin marketplace add cloudflare/skills` and `/plugin install cloudflare@cloudflare`; do not vendor its files into `.agents/skills/`.
 - The registry owns repository identity and navigation only. Do not copy package scripts, environment values, permission catalogs, API schemas, or inferred dependency graphs into it.
 - Resolve contradictions in favor of the owning repository and update stale central navigation in the same change.
 

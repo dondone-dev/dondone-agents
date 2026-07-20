@@ -42,6 +42,7 @@ ruby scripts/check-workspace.rb
 
 - 服务代码、测试和部署配置以对应服务仓库为准。
 - Logo、favicon 和色板的职责归属 [`dondone-brand`](https://github.com/dondone-dev/dondone-brand)；只消费该仓库已经跟踪的文件。
+- Cloudflare 平台最佳实践（Workers、D1、Durable Objects、Agents SDK、Wrangler）由上游 [`cloudflare/skills`](https://github.com/cloudflare/skills) 这个 Claude Code 插件市场维护。请通过 `/plugin marketplace add cloudflare/skills` 和 `/plugin install cloudflare@cloudflare` 安装，不要把它的文件复制进 `.agents/skills/`。
 - 每个目标仓库自己的 `AGENTS.md` 对该仓库内的修改具有优先级。
 - `registry/repos.yaml` 不记录 package scripts、环境变量值、权限目录或推测的服务依赖。
 

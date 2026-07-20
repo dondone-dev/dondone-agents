@@ -42,6 +42,7 @@ This repository owns cross-repository navigation and workflows. It does not copy
 
 - Service code, tests, and deployment configuration remain authoritative in the owning service repository.
 - [`dondone-brand`](https://github.com/dondone-dev/dondone-brand) is the designated owner for logos, favicons, and palettes. Consume only files tracked in that repository.
+- Cloudflare platform best practices (Workers, D1, Durable Objects, Agents SDK, Wrangler) are owned by the upstream [`cloudflare/skills`](https://github.com/cloudflare/skills) Claude Code plugin marketplace. Install it with `/plugin marketplace add cloudflare/skills` and `/plugin install cloudflare@cloudflare` instead of vendoring its files into `.agents/skills/`.
 - A target repository's own `AGENTS.md` takes precedence for changes within that repository.
 - `registry/repos.yaml` does not duplicate package scripts, environment values, permission catalogs, or inferred service dependencies.
 
