@@ -76,3 +76,14 @@ repositories:
       - AGENTS.md
       - README.md
       - package.json
+
+  - name: goatcounter-lite
+    github: dondone-dev/goatcounter-lite
+    path: ../goatcounter-lite
+    kind: cloudflare-worker
+    responsibility: Read-only, cached GoatCounter stats API proxy — lets a static frontend build a custom analytics page without exposing GoatCounter API tokens client-side.
+    authoritative_files:
+      - AGENTS.md
+      - README.md
+      - package.json
+      - wrangler.toml

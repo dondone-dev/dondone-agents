@@ -17,6 +17,7 @@ CodeHub/
 ├── dondone-console/
 ├── dondone-name-risk-data/
 ├── dondone-tools/
+├── goatcounter-lite/
 └── local-time/
 ```
 
